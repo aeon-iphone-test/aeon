@@ -1,0 +1,15 @@
+{
+  "id":"./",
+  "name":"AEON: Civilization Strategy",
+  "short_name":"AEON",
+  "description":"A map-first strategy game. Build two towns, earn an accord, and shape three eras.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#171e29",
+  "theme_color":"#171e29",
+  "icons":[
+    {"src":"./icons/aeon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icons/aeon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

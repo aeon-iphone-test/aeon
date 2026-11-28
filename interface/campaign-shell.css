@@ -1,0 +1,268 @@
+/* AEON M5 From Hearth to Commonwealth Additive Styles (layered on shell.css + network-shell.css + politics-shell.css) */
+
+.aeon-campaign-shell .aeon-dock {
+  gap: 6px;
+}
+
+.aeon-campaign-shell .aeon-guide-banner {
+  padding: 2px;
+  gap: 4px;
+  max-width: min(100%, 400px);
+}
+
+.aeon-campaign-shell .aeon-guide-text {
+  padding: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+}
+
+.aeon-next-step-btn {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  justify-content: space-between;
+  gap: 6px;
+  border-color: rgba(224, 171, 72, 0.55);
+  background: rgba(22, 41, 56, 0.96);
+  color: var(--aeon-text);
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.aeon-next-step-btn[data-tone="ok"] {
+  border-color: var(--aeon-ok);
+  background: rgba(18, 52, 35, 0.96);
+  color: #d6f5e1;
+}
+
+.aeon-next-step-btn[data-tone="danger"] {
+  border-color: var(--aeon-danger);
+  background: rgba(66, 20, 19, 0.96);
+  color: #ffd8d4;
+}
+
+.aeon-next-step-btn[data-tone="warn"] {
+  border-color: var(--aeon-warn);
+  background: rgba(64, 34, 14, 0.96);
+  color: #ffe0bd;
+}
+
+.aeon-next-step-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aeon-next-step-arrow {
+  flex-shrink: 0;
+  color: var(--aeon-accent-strong);
+  font-weight: 700;
+}
+
+.aeon-campaign-dock-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  gap: 4px;
+  flex-shrink: 0;
+  border-color: rgba(110, 196, 232, 0.55);
+  background: rgba(24, 52, 72, 0.92);
+  color: #dff5ff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.aeon-campaign-dock-btn[aria-expanded="true"] {
+  border-color: #7cd4ff;
+  background: rgba(110, 196, 232, 0.24);
+}
+
+.aeon-campaign-dock-long {
+  display: none;
+}
+
+.aeon-campaign-shell .aeon-advance-btn {
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Era badge pill inside contextual panel header */
+.aeon-era-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 11px/1.2 var(--aeon-font-sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.aeon-era-badge[data-era="foundation"] {
+  background: rgba(224, 171, 72, 0.22);
+  border: 1px solid var(--aeon-accent);
+  color: #fde09b;
+}
+
+.aeon-era-badge[data-era="agrarian"] {
+  background: rgba(104, 184, 132, 0.2);
+  border: 1px solid var(--aeon-ok);
+  color: #d6f5e1;
+}
+
+.aeon-era-badge[data-era="industrial"] {
+  background: rgba(110, 196, 232, 0.22);
+  border: 1px solid #6ec4e8;
+  color: #dff5ff;
+}
+
+/* Compact Research & Era rows (zero scroll at 320x568 and 844x390) */
+.aeon-campaign-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aeon-campaign-select-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 6px;
+}
+
+.aeon-campaign-action-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+
+.aeon-tech-effect-card,
+.aeon-era-gate-card {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--aeon-radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--aeon-border);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--aeon-text-muted);
+}
+
+.aeon-tech-effect-card strong,
+.aeon-era-gate-card strong {
+  color: var(--aeon-text);
+}
+
+.aeon-tech-effect-card[data-status="unlocked"] {
+  border-color: rgba(104, 184, 132, 0.6);
+  background: rgba(104, 184, 132, 0.14);
+  color: #d6f5e1;
+}
+
+.aeon-tech-effect-card[data-status="locked"] {
+  border-color: rgba(230, 138, 60, 0.55);
+  background: rgba(230, 138, 60, 0.14);
+  color: #ffe0bd;
+}
+
+.aeon-goal-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font: 600 11px/1.2 var(--aeon-font-sans);
+}
+
+.aeon-goal-pill {
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--aeon-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--aeon-text-muted);
+}
+
+.aeon-goal-pill[data-met="true"] {
+  border-color: var(--aeon-ok);
+  background: rgba(104, 184, 132, 0.18);
+  color: #d6f5e1;
+}
+
+.aeon-event-item[data-kind="technology"],
+.aeon-event-item[data-kind="era"] {
+  border-color: rgba(110, 196, 232, 0.55);
+  background: rgba(110, 196, 232, 0.12);
+}
+
+.aeon-event-item[data-kind="campaign-achieved"] {
+  border-color: var(--aeon-ok);
+  background: rgba(104, 184, 132, 0.2);
+}
+
+@media (min-width: 460px) {
+  .aeon-campaign-dock-short {
+    display: none;
+  }
+
+  .aeon-campaign-dock-long {
+    display: inline;
+  }
+
+  .aeon-campaign-dock-btn {
+    padding: 0 10px;
+  }
+
+  .aeon-campaign-shell .aeon-advance-btn {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+}
+
+.aeon-forecast-banner {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font: 600 11.5px/1.25 var(--aeon-font-sans);
+  border: 1px solid var(--aeon-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--aeon-text);
+}
+
+.aeon-forecast-banner[data-status="tight"] {
+  border-color: var(--aeon-warn);
+  background: rgba(230, 138, 60, 0.18);
+  color: #ffe0bd;
+}
+
+.aeon-forecast-banner[data-status="short"] {
+  border-color: var(--aeon-danger);
+  background: var(--aeon-danger-bg);
+  color: #ffd8d4;
+}
+
+@media (max-height: 430px) {
+  .aeon-campaign-shell .aeon-context-sheet {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+
+  .aeon-campaign-shell .aeon-stock-chip {
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+
+  .aeon-campaign-form {
+    gap: 5px;
+  }
+
+  .aeon-tech-effect-card,
+  .aeon-era-gate-card,
+  .aeon-forecast-banner {
+    padding: 3px 7px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+}

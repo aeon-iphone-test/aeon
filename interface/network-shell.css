@@ -1,0 +1,166 @@
+/* AEON M3 Network Shell Additive Styles (layered on top of ./shell.css) */
+
+.aeon-res-dot[data-res="ore"] {
+  background: #d97a54;
+}
+
+.aeon-res-dot[data-res="tools"] {
+  background: #6ec4e8;
+}
+
+/* Compact 2-tab contextual switcher inside Settlement Sheet (Priority | Supply Line) */
+.aeon-sheet-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.aeon-tab-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+.aeon-tab-btn[aria-selected="true"] {
+  background: rgba(224, 171, 72, 0.22);
+  border-color: var(--aeon-accent-strong);
+  color: #ffebb8;
+}
+
+/* Compact Supply Line creation form (fits without scroll at 320x568 and 844x390) */
+.aeon-road-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aeon-road-select-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.aeon-road-action-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.aeon-road-action-row > .aeon-btn {
+  flex: 1 1 auto;
+}
+
+.aeon-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: var(--aeon-radius-sm);
+  border: 1px solid var(--aeon-border-strong);
+  background: rgba(8, 16, 23, 0.94);
+  color: var(--aeon-text);
+  font: 500 13px/1.2 var(--aeon-font-sans);
+  cursor: pointer;
+}
+
+.aeon-select:focus-visible {
+  outline: 2px solid var(--aeon-focus);
+  outline-offset: 2px;
+}
+
+/* Road Inspector status pill & metadata */
+.aeon-road-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font: 600 12px/1.25 var(--aeon-font-sans);
+  color: var(--aeon-text-muted);
+}
+
+.aeon-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 11px/1.2 var(--aeon-font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.aeon-status-badge[data-status="open"] {
+  background: rgba(104, 184, 132, 0.2);
+  border: 1px solid var(--aeon-ok);
+  color: #d6f5e1;
+}
+
+.aeon-status-badge[data-status="blocked"] {
+  background: rgba(230, 138, 60, 0.22);
+  border: 1px solid var(--aeon-warn);
+  color: #ffe0bd;
+}
+
+.aeon-road-rationale {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--aeon-text-muted);
+}
+
+/* 5-commodity one-tap switcher (3 + 2 compact grid, every button >= 44px) */
+.aeon-commodity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.aeon-commodity-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+.aeon-commodity-btn[aria-pressed="true"] {
+  background: rgba(110, 196, 232, 0.22);
+  border-color: #7cd4ff;
+  color: #e4f7ff;
+}
+
+.aeon-alert-chip[data-severity="warn"] {
+  background: rgba(230, 138, 60, 0.2);
+  border-color: var(--aeon-warn);
+  color: #ffe0bd;
+}
+
+.aeon-mobile-alert-btn[data-severity="warn"] {
+  background: rgba(66, 32, 12, 0.94);
+  border-color: var(--aeon-warn);
+  color: #ffe0bd;
+}
+
+.aeon-event-item[data-kind="migration"] {
+  border-color: var(--aeon-warn);
+  background: rgba(230, 138, 60, 0.14);
+}
+
+.aeon-event-item[data-kind="network-goal"] {
+  border-color: var(--aeon-ok);
+  background: rgba(104, 184, 132, 0.16);
+}
+
+/* Extra-tight landscape safeguard (e.g. 844x390) */
+@media (max-height: 430px) {
+  .aeon-road-form {
+    gap: 5px;
+  }
+
+  .aeon-commodity-grid {
+    gap: 5px;
+  }
+
+  .aeon-sheet-tabs {
+    gap: 5px;
+  }
+}

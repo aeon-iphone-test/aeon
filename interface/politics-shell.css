@@ -1,0 +1,198 @@
+/* AEON M4 Border Accord Shell Additive Styles (layered on top of ./shell.css & ./network-shell.css) */
+
+.aeon-res-dot[data-res="trust"] {
+  background: #c9a6f0;
+}
+
+.aeon-res-pill[data-trust="accord"] {
+  border-color: var(--aeon-ok);
+  background: rgba(104, 184, 132, 0.16);
+  color: #d6f5e1;
+}
+
+.aeon-res-pill[data-trust="hostile"] {
+  border-color: var(--aeon-danger);
+  background: var(--aeon-danger-bg);
+  color: #ffd7d2;
+}
+
+.aeon-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 11px/1.2 var(--aeon-font-sans);
+  letter-spacing: 0.03em;
+}
+
+.aeon-trust-badge[data-tier="accord"] {
+  background: rgba(104, 184, 132, 0.2);
+  border: 1px solid var(--aeon-ok);
+  color: #d6f5e1;
+}
+
+.aeon-trust-badge[data-tier="cautious"] {
+  background: rgba(230, 138, 60, 0.22);
+  border: 1px solid var(--aeon-warn);
+  color: #ffe0bd;
+}
+
+.aeon-trust-badge[data-tier="hostile"] {
+  background: var(--aeon-danger-bg);
+  border: 1px solid var(--aeon-danger);
+  color: #ffd8d4;
+}
+
+/* 3-action Diplomacy row (Aid | Compact | Trade) — every button >= 44px */
+.aeon-diplomacy-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.aeon-diplomacy-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 2-option Charter switcher (Council | Stewards) */
+.aeon-charter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.aeon-charter-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.aeon-charter-btn[aria-pressed="true"] {
+  background: rgba(201, 166, 240, 0.24);
+  border-color: #c9a6f0;
+  color: #f3ebff;
+}
+
+.aeon-charter-notes {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--aeon-radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--aeon-border);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--aeon-text-muted);
+}
+
+.aeon-charter-notes strong {
+  color: var(--aeon-text);
+}
+
+/* Claim Outpost compact row + explicit trust consequence banner */
+.aeon-claim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+
+.aeon-trust-consequence {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  border: 1px solid var(--aeon-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--aeon-text-muted);
+}
+
+.aeon-trust-consequence[data-tone="safe"] {
+  border-color: rgba(104, 184, 132, 0.55);
+  background: rgba(104, 184, 132, 0.14);
+  color: #d6f5e1;
+}
+
+.aeon-trust-consequence[data-tone="warn"] {
+  border-color: var(--aeon-warn);
+  background: rgba(230, 138, 60, 0.18);
+  color: #ffe0bd;
+}
+
+.aeon-trust-consequence[data-tone="danger"] {
+  border-color: var(--aeon-danger);
+  background: var(--aeon-danger-bg);
+  color: #ffd8d4;
+}
+
+.aeon-event-item[data-kind="relation"],
+.aeon-event-item[data-kind="border-claimed"],
+.aeon-event-item[data-kind="charter-changed"] {
+  border-color: rgba(201, 166, 240, 0.5);
+  background: rgba(201, 166, 240, 0.1);
+}
+
+.aeon-event-item[data-kind="accord-achieved"] {
+  border-color: var(--aeon-ok);
+  background: rgba(104, 184, 132, 0.18);
+}
+
+@media (max-height: 430px) {
+  .aeon-diplomacy-actions,
+  .aeon-charter-grid,
+  .aeon-claim-row {
+    gap: 5px;
+  }
+
+  .aeon-charter-notes {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+}
+
+/* M7/M8 touch, focus-restore, WebKit form contrast, and reduced-motion polish */
+:root {
+  color-scheme: dark;
+}
+
+.aeon-shell .aeon-select {
+  color-scheme: dark;
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 26px;
+  background-color: rgba(8, 16, 23, 0.94);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23dbe7ef' d='M1.4 1.4 6 6l4.6-4.6L12 2.8 6 8.8 0 2.8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 10px 7px;
+}
+
+.aeon-shell .aeon-map-stage,
+.aeon-shell .aeon-map-canvas {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.aeon-shell .aeon-btn:focus-visible,
+.aeon-shell .aeon-select:focus-visible,
+.aeon-shell .aeon-input:focus-visible,
+.aeon-shell .aeon-map-stage:focus-visible {
+  outline: 2px solid var(--aeon-accent-strong);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(12, 23, 32, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aeon-shell,
+  .aeon-shell * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

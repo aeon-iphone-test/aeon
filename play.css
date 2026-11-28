@@ -1,0 +1,7 @@
+#session-menu{position:fixed;z-index:4; inset-inline-start:max(8px,env(safe-area-inset-left));inset-block-end:calc(max(8px,env(safe-area-inset-bottom)) + 61px);max-inline-size:calc(100vw - 18px)}
+#session-menu summary,#session-menu button{min-height:44px;min-width:48px;padding:8px 12px;color:var(--aeon-text);background:var(--aeon-surface);border:1px solid var(--aeon-border-strong);border-radius:8px;font:inherit;cursor:pointer}
+#session-menu summary{display:grid;align-items:center;width:max-content}
+#session-menu .session-actions{display:grid;gap:6px;padding:8px;background:var(--aeon-surface);border-radius:8px;max-height:45dvh;overflow:auto}
+#session-menu p{margin:4px;max-width:24ch}#session-menu output{max-width:24ch;padding-inline:3px}
+#session-menu button:focus-visible,#session-menu summary:focus-visible{outline:2px solid var(--aeon-focus)}
+body:has(.aeon-context-sheet:not([hidden]),.aeon-secondary-panel:not([hidden])) #session-menu:not([open]){visibility:hidden}

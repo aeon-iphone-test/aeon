@@ -1,0 +1,36 @@
+                                                    
+                                                                  
+export const CHARTERS=['council','stewards']         ;
+                                            
+                                  
+                                                  
+                               
+                                                                         
+                                                                                                   
+   
+                                                                                              
+                               
+                                             
+                                                      
+                                 
+                                     
+                                         
+                           
+                                                                 
+                                                                    
+                                                                                                        
+                                                          
+                                                                                 
+                                                                                               
+                                                                           
+                         
+                                                          
+                                                                              
+ 
+                                                                                                                                     
+                           
+                                                                                   
+                                                                 
+                                                                                            
+ 
+export const MAX_CLAIMS=4, NEAR_BORDER=3;
