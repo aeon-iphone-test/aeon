@@ -1,0 +1,37 @@
+export const CONTRACT = 1         ;
+export const RESOURCES = ['food','wood','stone','ore','tools','knowledge']         ;
+                                                
+                                                       
+                                                                 
+                                               
+                                                                     
+                                                              
+                        
+                                                                                                                          
+                                                                                                                                               
+                                                                                                  
+                                                                             
+                                                                                                                                                                                                                                             
+                     
+                                                   
+                                                              
+                              
+                                                                                                                                                        
+                     
+                                                                  
+                                                                                               
+                                
+                                                  
+ 
+                           
+                       
+                                    
+                                                                                   
+ 
+                         
+                                       
+                                                           
+                                                                  
+                                            
+ 
+                                                                                                                                         

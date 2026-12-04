@@ -1,0 +1,270 @@
+/* AEON D2 Regional Institutions & Scarcity — Contextual Overlay CSS (layered over ./depth-shell.css) */
+
+/* Context ALWAYS owns input over external save drawers while any sheet or ledger is open */
+body:has([data-testid="context-sheet"]:not([hidden]), [data-testid="ledger-panel"]:not([hidden])) #session-menu {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.aeon-r-hud-civic {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.aeon-r-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  min-height: 28px;
+  border-radius: 999px;
+  background: rgba(116, 185, 230, 0.12);
+  border: 1px solid rgba(116, 185, 230, 0.42);
+  color: #dff2ff;
+  font: 700 11.5px/1 var(--aeon-d-font-sans);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.aeon-r-pill[data-tone="warn"] {
+  border-color: var(--aeon-d-warn);
+  background: rgba(230, 146, 60, 0.18);
+  color: #ffe2c0;
+}
+
+.aeon-r-pill[data-tone="danger"] {
+  border-color: var(--aeon-d-danger);
+  background: var(--aeon-d-danger-bg);
+  color: #ffd8d4;
+}
+
+.aeon-r-pill[data-kind="stability"] {
+  display: none;
+}
+
+@media (min-width: 370px) {
+  .aeon-r-pill[data-kind="stability"] {
+    display: inline-flex;
+  }
+}
+
+/* Single actionable Polytopia-style regional summary chip (no dashboard/grid default) */
+.aeon-r-action-chip {
+  pointer-events: auto;
+  min-height: 44px;
+  max-width: min(100%, 310px);
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 171, 72, 0.62);
+  background: rgba(15, 31, 44, 0.96);
+  color: var(--aeon-d-text);
+  font: 700 12px/1.15 var(--aeon-d-font-sans);
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aeon-r-action-chip[data-tone="warn"] {
+  border-color: var(--aeon-d-warn);
+  background: rgba(66, 36, 14, 0.95);
+  color: #ffe2c0;
+}
+
+.aeon-r-action-chip[data-tone="danger"] {
+  border-color: var(--aeon-d-danger);
+  background: var(--aeon-d-danger-bg);
+  color: #ffd8d4;
+}
+
+.aeon-r-action-chip[data-tone="ok"] {
+  border-color: var(--aeon-d-ok);
+  background: rgba(18, 52, 35, 0.95);
+  color: #d6f5e1;
+}
+
+.aeon-r-action-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aeon-r-action-arrow {
+  flex-shrink: 0;
+  color: var(--aeon-d-accent-strong);
+}
+
+/* Dock Policy trigger button (>= 44x44px, adapts cleanly at 320px/390px/844px) */
+.aeon-r-policy-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 9px;
+  border-color: rgba(116, 185, 230, 0.55);
+  background: rgba(20, 46, 65, 0.94);
+  color: #dff2ff;
+  font-size: 12.5px;
+}
+
+.aeon-r-policy-btn[aria-expanded="true"] {
+  border-color: #8fd3ff;
+  background: rgba(116, 185, 230, 0.26);
+}
+
+.aeon-r-policy-long {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .aeon-r-policy-short {
+    display: none;
+  }
+  .aeon-r-policy-long {
+    display: inline;
+  }
+}
+
+/* Contextual Regional Policy Sheet (Tax & Services | Receipts & Quotes) */
+.aeon-r-tax-grid,
+.aeon-r-program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.aeon-r-tax-grid .aeon-d-btn {
+  width: 100%;
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+.aeon-r-program-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 5px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.aeon-r-program-status {
+  font: 700 10px/1 var(--aeon-d-font-sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--aeon-d-muted);
+}
+
+.aeon-r-program-btn[data-funding="funded"] {
+  border-color: var(--aeon-d-ok);
+  background: rgba(104, 184, 132, 0.18);
+  color: #dff7e8;
+}
+
+.aeon-r-program-btn[data-funding="funded"] .aeon-r-program-status {
+  color: #9ce2b4;
+}
+
+.aeon-r-program-btn[data-funding="deferred"] {
+  border-color: var(--aeon-d-warn);
+  background: rgba(230, 146, 60, 0.18);
+  color: #ffe2c0;
+}
+
+.aeon-r-program-btn[data-funding="deferred"] .aeon-r-program-status {
+  color: #ffc887;
+}
+
+.aeon-r-priority-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.aeon-r-priority-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--aeon-d-muted);
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aeon-r-rotate-btn {
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+/* Route Inspector Anno delivery cause banner & Town Victoria 3 bounded quote strip */
+.aeon-r-delivery-card,
+.aeon-r-quote-strip {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--aeon-d-border);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--aeon-d-text);
+}
+
+.aeon-r-delivery-card[data-signal="flowing"] {
+  border-color: var(--aeon-d-ok);
+  background: rgba(104, 184, 132, 0.15);
+  color: #d6f5e1;
+}
+
+.aeon-r-delivery-card[data-signal="source-reserve"],
+.aeon-r-delivery-card[data-signal="destination-full"],
+.aeon-r-delivery-card[data-signal="capacity-budget"] {
+  border-color: var(--aeon-d-warn);
+  background: rgba(230, 146, 60, 0.16);
+  color: #ffe2c0;
+}
+
+.aeon-r-quote-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.aeon-r-quote-item {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.aeon-r-quote-item[data-pressure="scarce"] {
+  color: #ffc585;
+}
+
+.aeon-r-quote-item[data-pressure="surplus"] {
+  color: #9ce2b4;
+}
+
+.aeon-r-reconcile-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Landscape compact discipline (zero scroll at 844x390) */
+@media (max-height: 430px) {
+  .aeon-r-program-btn {
+    min-height: 44px;
+    padding: 2px 4px;
+  }
+
+  .aeon-r-delivery-card,
+  .aeon-r-quote-strip {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+}

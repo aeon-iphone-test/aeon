@@ -1,0 +1,134 @@
+/* AEON D18 Defensive Scoped Tool-Built Housing Action CSS (compact town Work panel control) */
+
+.aeon-th-panel {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.28));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--aeon-d-text, #f3efe4);
+  font-family: var(--aeon-d-font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+.aeon-th-panel *,
+.aeon-th-panel *::before,
+.aeon-th-panel *::after {
+  box-sizing: border-box;
+}
+
+.aeon-th-panel[hidden],
+.aeon-th-panel [hidden] {
+  display: none !important;
+}
+
+.aeon-th-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  min-width: 44px;
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(104, 184, 132, 0.58);
+  background: rgba(104, 184, 132, 0.16);
+  color: #e6f8ec;
+  font: 600 12px/1.2 var(--aeon-d-font-sans, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.aeon-th-btn:hover:not(:disabled) {
+  border-color: #68b884;
+  background: rgba(104, 184, 132, 0.24);
+}
+
+.aeon-th-btn:focus,
+.aeon-th-btn:focus-visible {
+  outline: 2px solid #f2c979;
+  outline-offset: -2px;
+  border-color: #f2c979;
+}
+
+.aeon-th-btn:disabled {
+  border: 1px dashed var(--aeon-d-border, rgba(164, 190, 206, 0.3));
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--aeon-d-muted, #9ab0c0);
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
+.aeon-th-btn-title {
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.aeon-th-btn-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #cde8d6;
+  overflow-wrap: anywhere;
+}
+
+.aeon-th-btn:disabled .aeon-th-btn-sub {
+  color: var(--aeon-d-muted, #9ab0c0);
+}
+
+.aeon-th-cost,
+.aeon-th-stock,
+.aeon-th-reason {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.aeon-th-cost {
+  color: var(--aeon-d-muted, #c8d8e4);
+}
+
+.aeon-th-stock {
+  color: var(--aeon-d-text, #f3efe4);
+  font-weight: 600;
+}
+
+.aeon-th-reason {
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(224, 171, 72, 0.45);
+  background: rgba(224, 171, 72, 0.14);
+  color: #fde4a4;
+}
+
+.aeon-th-panel[data-enabled="true"] .aeon-th-reason {
+  border-color: rgba(104, 184, 132, 0.45);
+  background: rgba(104, 184, 132, 0.14);
+  color: #dcf7e6;
+}
+
+@media (max-height: 430px) {
+  .aeon-th-panel {
+    padding: 4px 7px;
+    gap: 3px;
+  }
+
+  .aeon-th-btn {
+    padding: 5px 8px;
+  }
+
+  .aeon-th-cost,
+  .aeon-th-stock,
+  .aeon-th-reason {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+}

@@ -1,0 +1,272 @@
+/* AEON D7 Compact Read-Only Trade Evidence Card CSS (cohesive with AEON dark-slate mobile sheets) */
+
+.aeon-te-panel {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--aeon-d-text, #f3efe4);
+  font-family: var(--aeon-d-font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+.aeon-te-panel *,
+.aeon-te-panel *::before,
+.aeon-te-panel *::after {
+  box-sizing: border-box;
+}
+
+.aeon-te-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.aeon-te-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aeon-te-empty {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.25));
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--aeon-d-muted, #b4c7d6);
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+/* Compact receipt selector when multiple receipts are passed (no extra permanent navigation) */
+.aeon-te-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.aeon-te-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.aeon-te-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.28));
+  background: #132535;
+  color: var(--aeon-d-text, #f3efe4);
+  font: 600 11.5px/1.15 var(--aeon-d-font-sans, system-ui, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.aeon-te-tab[aria-selected="true"] {
+  border-color: #e0ab48;
+  background: rgba(224, 171, 72, 0.16);
+  color: #fde4a4;
+}
+
+.aeon-te-tab[aria-selected="true"][data-outcome="refused"] {
+  border-color: #e2786e;
+  background: rgba(226, 120, 110, 0.2);
+  color: #ffdeda;
+}
+
+.aeon-te-tab[aria-selected="true"][data-outcome="delivered"] {
+  border-color: #68b884;
+  background: rgba(104, 184, 132, 0.18);
+  color: #dcf7e6;
+}
+
+.aeon-te-tab:focus-visible {
+  outline: 2px solid #f2c979;
+  outline-offset: -2px;
+}
+
+.aeon-te-tab-ratio {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  color: var(--aeon-d-muted, #c8d8e4);
+}
+
+/* Single readable trade evidence card (no sliders, no market dashboard) */
+.aeon-te-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.25));
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.aeon-te-card[data-outcome="refused"] {
+  border-color: rgba(226, 120, 110, 0.55);
+  background: rgba(226, 120, 110, 0.08);
+}
+
+.aeon-te-card[data-outcome="delivered"] {
+  border-color: rgba(104, 184, 132, 0.5);
+  background: rgba(104, 184, 132, 0.08);
+}
+
+.aeon-te-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+}
+
+.aeon-te-route {
+  font: 700 12px/1.2 var(--aeon-d-font-sans, system-ui, sans-serif);
+  color: var(--aeon-d-text, #f3efe4);
+  overflow-wrap: anywhere;
+}
+
+.aeon-te-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.aeon-te-good,
+.aeon-te-turn {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.28));
+  background: rgba(255, 255, 255, 0.06);
+  font: 600 10.5px/1.2 var(--aeon-d-font-sans, system-ui, sans-serif);
+  white-space: nowrap;
+}
+
+.aeon-te-good[data-good="food"] { border-color: #68b884; color: #dcf7e6; }
+.aeon-te-good[data-good="wood"] { border-color: #c58c4d; color: #f6e0c2; }
+.aeon-te-good[data-good="ore"] { border-color: #9baab8; color: #e2ecf4; }
+.aeon-te-good[data-good="tools"] { border-color: #74b9e6; color: #dff2ff; }
+
+.aeon-te-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aeon-te-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font: 700 11px/1.25 var(--aeon-d-font-sans, system-ui, sans-serif);
+  white-space: nowrap;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.3));
+}
+
+.aeon-te-status-pill[data-outcome="delivered"] {
+  border-color: #68b884;
+  background: rgba(104, 184, 132, 0.2);
+  color: #dcf7e6;
+}
+
+.aeon-te-status-pill[data-outcome="partial"] {
+  border-color: #e6923c;
+  background: rgba(230, 146, 60, 0.2);
+  color: #ffe2c0;
+}
+
+.aeon-te-status-pill[data-outcome="refused"] {
+  border-color: #e2786e;
+  background: rgba(226, 120, 110, 0.22);
+  color: #ffdeda;
+}
+
+.aeon-te-status-pill[data-outcome="proposal"] {
+  border: 1px dashed #82b4dc;
+  background: rgba(130, 180, 220, 0.16);
+  color: #dceeff;
+}
+
+.aeon-te-meter {
+  flex: 1 1 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.aeon-te-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #68b884;
+}
+
+.aeon-te-meter-fill[data-outcome="partial"] {
+  background: #e6923c;
+}
+
+.aeon-te-meter-fill[data-outcome="refused"],
+.aeon-te-meter-fill[data-outcome="proposal"] {
+  background: #82b4dc;
+}
+
+.aeon-te-reason {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--aeon-d-text, #f3efe4);
+}
+
+.aeon-te-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #f3e6c8;
+  font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .aeon-te-tab {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 430px) {
+  .aeon-te-body {
+    gap: 4px;
+  }
+
+  .aeon-te-card {
+    padding: 5px 7px;
+    gap: 3px;
+  }
+
+  .aeon-te-route {
+    font-size: 11.5px;
+  }
+
+  .aeon-te-reason,
+  .aeon-te-hint {
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+}

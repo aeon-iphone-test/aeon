@@ -1,0 +1,132 @@
+/* AEON D3 Rival Realms, Territory & Agreements — Contextual Overlay CSS (layered over depth-shell.css + region-shell.css) */
+
+.aeon-p-tabs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.aeon-p-tabs-3 .aeon-d-tab-btn {
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+/* Non-color faction identity badge (shape glyph + Roman numeral + distinct border pattern) */
+.aeon-p-sigil {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 11px/1.15 var(--aeon-d-font-sans);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.aeon-p-sigil[data-realm="1"] {
+  border: 1.5px solid #e0ab48;
+  background: rgba(224, 171, 72, 0.16);
+  color: #fde4a4;
+}
+
+.aeon-p-sigil[data-realm="2"] {
+  border: 1.5px dashed #c4a0f0;
+  background: rgba(164, 122, 224, 0.18);
+  color: #efe4ff;
+}
+
+.aeon-p-sigil[data-realm="3"] {
+  border: 1.5px dotted #eb8c6e;
+  background: rgba(235, 140, 110, 0.18);
+  color: #ffe2d6;
+}
+
+/* Rival selector pills inside single contextual Realms tab (no dashboard/spreadsheet) */
+.aeon-p-rival-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.aeon-p-rival-switch .aeon-d-btn {
+  width: 100%;
+  padding: 0 6px;
+  font-size: 12px;
+  justify-content: space-between;
+}
+
+.aeon-p-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.aeon-p-motive-card {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--aeon-d-border);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--aeon-d-muted);
+}
+
+.aeon-p-motive-card strong {
+  color: var(--aeon-d-text);
+}
+
+.aeon-p-claim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.aeon-p-claim-banner {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--aeon-d-border);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--aeon-d-text);
+}
+
+.aeon-p-claim-banner[data-owner="foreign"] {
+  border-color: var(--aeon-d-danger);
+  background: var(--aeon-d-danger-bg);
+  color: #ffd8d4;
+}
+
+.aeon-p-claim-banner[data-owner="player"] {
+  border-color: var(--aeon-d-ok);
+  background: rgba(104, 184, 132, 0.16);
+  color: #d6f5e1;
+}
+
+.aeon-p-action-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.aeon-p-action-row .aeon-d-btn {
+  flex: 1 1 auto;
+  font-size: 12.5px;
+}
+
+@media (max-height: 430px) {
+  .aeon-p-motive-card,
+  .aeon-p-claim-banner {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .aeon-p-rival-switch .aeon-d-btn,
+  .aeon-p-action-row .aeon-d-btn {
+    font-size: 11.5px;
+  }
+}

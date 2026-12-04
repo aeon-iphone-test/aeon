@@ -1,0 +1,39 @@
+// D2 new regional layer; V5 Living Settlements is preserved.
+                                                                                            
+export const REGION_VERSION=6         ;
+export const REGION_RULESET='aeon-region-d2.1';
+                                            
+                                               
+                                                                                                                     
+                                                                                                                                              
+                                                                                                                                  
+                               
+                                                                               
+                                                                                                
+                                                                                       
+ 
+                                                                                                                                                                         
+                              
+                                                                               
+                                                    
+ 
+                         
+                                                  
+                                                                         
+                                                    
+                                                                                                                  
+                              
+                                     
+                                                                                    
+                                                                                         
+ 
+                             
+                        
+                                            
+                                                        
+ 
+                               
+                                                   
+                                                   
+                                  
+ 

@@ -1,0 +1,148 @@
+/* AEON D10 Controlled Trade Priority Select CSS (cohesive with AEON Realms dark-slate mobile sheets) */
+
+.aeon-tp-panel {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.28));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--aeon-d-text, #f3efe4);
+  font-family: var(--aeon-d-font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+.aeon-tp-panel *,
+.aeon-tp-panel *::before,
+.aeon-tp-panel *::after {
+  box-sizing: border-box;
+}
+
+.aeon-tp-panel [hidden] {
+  display: none !important;
+}
+
+.aeon-tp-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.aeon-tp-label {
+  font: 700 11.5px/1.2 var(--aeon-d-font-sans, system-ui, sans-serif);
+  color: #f3e6c8;
+  white-space: nowrap;
+}
+
+.aeon-tp-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.aeon-tp-select {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 28px 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--aeon-d-border, rgba(164, 190, 206, 0.34));
+  background-color: #102332;
+  color: var(--aeon-d-text, #f3efe4);
+  color-scheme: dark;
+  font: 600 12.5px/1.2 var(--aeon-d-font-sans, system-ui, sans-serif);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+.aeon-tp-select option {
+  background-color: #102332;
+  color: #f3efe4;
+}
+
+.aeon-tp-select:focus,
+.aeon-tp-select:focus-visible {
+  outline: 2px solid #f2c979;
+  outline-offset: 2px;
+  border-color: #f2c979;
+}
+
+.aeon-tp-select:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.aeon-tp-chev {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--aeon-d-muted, #b4c7d6);
+}
+
+.aeon-tp-scope {
+  margin: 0;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 180, 220, 0.42);
+  background: rgba(130, 180, 220, 0.14);
+  color: #dceeff;
+  font: 600 10px/1.2 var(--aeon-d-font-sans, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.aeon-tp-help {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--aeon-d-muted, #b4c7d6);
+  overflow-wrap: anywhere;
+}
+
+.aeon-tp-reason {
+  margin: 0;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(224, 171, 72, 0.45);
+  background: rgba(224, 171, 72, 0.14);
+  color: #fde4a4;
+  font-size: 10.5px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.aeon-tp-panel[data-disabled="true"] .aeon-tp-reason {
+  border-color: rgba(226, 120, 110, 0.55);
+  background: rgba(226, 120, 110, 0.16);
+  color: #ffdeda;
+}
+
+@media (max-height: 430px) {
+  .aeon-tp-panel {
+    padding: 4px 7px;
+    gap: 3px;
+  }
+
+  .aeon-tp-scope {
+    padding: 1px 6px;
+    font-size: 9.5px;
+    line-height: 1.15;
+  }
+
+  .aeon-tp-help,
+  .aeon-tp-reason {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  .aeon-tp-select {
+    font-size: 12px;
+  }
+}

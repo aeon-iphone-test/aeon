@@ -1,0 +1,203 @@
+/* AEON D5 Campaign Guide, Fast Map Return & Challenge/Sandbox CSS (layered over depth/region/polity/era CSS) */
+
+/* Horizontal top-left floating row: single guided next-action chip + compact 44px Guide/Modes trigger */
+.aeon-g-shell .aeon-d-floating-top {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.aeon-g-shell .aeon-r-action-chip {
+  max-width: calc(100% - 68px);
+}
+
+.aeon-g-open-btn {
+  pointer-events: auto;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 180, 220, 0.56);
+  background: rgba(15, 31, 44, 0.96);
+  color: #dceeff;
+  font: 700 12px/1.15 var(--aeon-d-font-sans);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  white-space: nowrap;
+}
+
+.aeon-g-open-btn[data-mode="sandbox"] {
+  border-color: rgba(104, 184, 132, 0.58);
+  color: #dcf7e6;
+}
+
+/* Guided Next Step card inside Campaign Guide contextual sheet */
+.aeon-g-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--aeon-d-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.aeon-g-step-card[data-tone="danger"] {
+  border-color: var(--aeon-d-danger);
+  background: var(--aeon-d-danger-bg);
+}
+
+.aeon-g-step-card[data-tone="ok"] {
+  border-color: var(--aeon-d-ok);
+  background: rgba(104, 184, 132, 0.14);
+}
+
+.aeon-g-step-text {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--aeon-d-text);
+}
+
+.aeon-g-step-text strong {
+  color: #f3e6c8;
+}
+
+.aeon-g-step-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.aeon-g-step-actions .aeon-d-btn {
+  min-height: 44px;
+  font-size: 12px;
+  padding: 0 9px;
+}
+
+.aeon-g-map-btn {
+  min-width: 74px;
+  white-space: nowrap;
+}
+
+/* 3-preset Challenge & Sandbox selector row (same V8 EraPort runtime) */
+.aeon-g-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.aeon-g-mode-grid .aeon-d-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 5px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* Start / Sandbox seed + On-request Details toggle row */
+.aeon-g-start-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aeon-g-preset-note {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--aeon-d-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aeon-g-seed-input {
+  flex: 1 1 92px;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--aeon-d-border);
+  background: #0d1d2b;
+  color: var(--aeon-d-text);
+  font: 600 12.5px/1 var(--aeon-d-font-sans);
+}
+
+.aeon-g-start-btn {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.aeon-g-details-btn {
+  min-height: 44px;
+  min-width: 68px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* On-request observed details & warnings strip (hidden by default) */
+.aeon-g-details-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--aeon-d-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 360px) {
+  .aeon-g-mode-grid .aeon-d-btn {
+    font-size: 10.5px;
+    padding: 0 3px;
+  }
+
+  .aeon-g-start-btn,
+  .aeon-g-details-btn {
+    min-width: 58px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 430px) {
+  .aeon-g-step-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 4px 7px;
+    gap: 6px;
+  }
+
+  .aeon-g-step-text {
+    font-size: 10.5px;
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .aeon-g-step-actions {
+    grid-template-columns: auto auto;
+    gap: 5px;
+  }
+
+  .aeon-g-details-panel {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+
+  .aeon-g-preset-note {
+    font-size: 10.5px;
+  }
+}

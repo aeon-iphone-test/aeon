@@ -1,0 +1,239 @@
+/* AEON D4 Technology & Eras — Contextual Overlay CSS (layered over depth-shell.css + region-shell.css + polity-shell.css) */
+
+.aeon-e-tabs-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.aeon-e-tabs-4 .aeon-d-tab-btn {
+  padding: 0 3px;
+  font-size: 11.5px;
+  min-height: 44px;
+}
+
+/* Compact knowledge pool & era pill inside top-left HUD */
+.aeon-e-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 180, 220, 0.42);
+  background: rgba(130, 180, 220, 0.14);
+  color: #dceeff;
+  font: 700 11px/1.15 var(--aeon-d-font-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.aeon-e-hud-pill[data-objective="achieved"] {
+  border-color: var(--aeon-d-ok);
+  background: rgba(104, 184, 132, 0.22);
+  color: #d6f5e1;
+}
+
+.aeon-e-hud-era {
+  font-weight: 600;
+  color: var(--aeon-d-muted);
+}
+
+@media (max-width: 459px) {
+  .aeon-e-shell .aeon-d-hud {
+    gap: 4px;
+    padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+  }
+
+  .aeon-e-shell .aeon-d-hud-left,
+  .aeon-e-shell .aeon-d-hud-right {
+    gap: 3px;
+  }
+
+  .aeon-e-shell .aeon-d-hud-left {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+
+  .aeon-e-shell .aeon-d-stocks {
+    flex-shrink: 0;
+  }
+
+  .aeon-e-shell .aeon-r-hud-civic {
+    gap: 3px;
+  }
+
+  .aeon-e-shell .aeon-d-clock {
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .aeon-e-shell .aeon-d-stocks .aeon-d-pill {
+    gap: 3px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .aeon-e-shell .aeon-r-pill {
+    gap: 2px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .aeon-e-shell .aeon-e-hud-pill {
+    gap: 2px;
+    padding: 3px 5px;
+    font-size: 10.5px;
+  }
+
+  .aeon-e-shell .aeon-d-stocks .aeon-d-pill:nth-child(n + 2) {
+    display: none;
+  }
+
+  .aeon-e-hud-era {
+    display: none;
+  }
+}
+
+/* Single-row tech selector + authoritative Research submit */
+.aeon-e-tech-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.aeon-e-tech-select {
+  min-height: 44px;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.aeon-e-research-btn {
+  min-height: 44px;
+  min-width: 90px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* Compact capability outcome & evidence-based blocker card */
+.aeon-e-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--aeon-d-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.aeon-e-effect {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--aeon-d-text);
+}
+
+.aeon-e-effect strong {
+  color: #f3e6c8;
+}
+
+.aeon-e-blockers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Accessible Green / Red / Forecast evidence pills (color + non-color symbol + text) */
+.aeon-e-blocker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--aeon-d-border);
+  font: 600 10.5px/1.25 var(--aeon-d-font-sans);
+  white-space: nowrap;
+}
+
+.aeon-e-blocker[data-met="true"] {
+  border-color: #68b884;
+  background: rgba(104, 184, 132, 0.18);
+  color: #dcf7e6;
+}
+
+.aeon-e-blocker[data-met="false"] {
+  border-color: #e2786e;
+  background: rgba(226, 120, 110, 0.2);
+  color: #ffdeda;
+}
+
+.aeon-e-blocker[data-met="forecast"] {
+  border: 1px dashed #82b4dc;
+  background: rgba(130, 180, 220, 0.16);
+  color: #dceeff;
+}
+
+/* Compact objective evidence strip (4 meaningful world-state checks) */
+.aeon-e-obj-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.aeon-e-obj-label {
+  font: 700 10.5px/1.2 var(--aeon-d-font-sans);
+  color: var(--aeon-d-muted);
+  white-space: nowrap;
+}
+
+.aeon-e-obj-label[data-achieved="true"] {
+  color: #9ce6b6;
+}
+
+/* Accessible keyboard focus target for authoritative refusal explanations */
+.aeon-e-error-focus:focus,
+.aeon-e-error-focus:focus-visible {
+  outline: 2px solid #ffd8d4;
+  outline-offset: 2px;
+}
+
+@media (max-height: 430px) {
+  .aeon-e-shell .aeon-d-sheet {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .aeon-e-shell .aeon-d-error {
+    padding: 3px 7px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .aeon-e-card {
+    padding: 3px 6px;
+    gap: 2px;
+  }
+
+  .aeon-e-effect {
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+
+  .aeon-e-blocker {
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .aeon-e-obj-strip {
+    gap: 3px;
+  }
+
+  .aeon-e-tech-select,
+  .aeon-e-research-btn {
+    font-size: 11.5px;
+  }
+}
